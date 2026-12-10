@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les carnets de Souad : recettes du Maroc, d'Europe et d'ailleurs.">
+  <title>Les carnets de Souad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Les carnets de Souad, accueil">
+      <span class="brand-mark">✳</span><span>Les carnets <em>de Souad</em></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#recettes">Les recettes</a>
+      <a href="#histoire">L'esprit du carnet</a>
+      <a href="#compte">Mon compte</a>
+      <button class="button button-small button-outline" id="logout-button" type="button" hidden>Déconnexion</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Un carnet, mille voyages</p>
+        <h1>La cuisine raconte<br><span>nos histoires.</span></h1>
+        <p class="hero-intro">Des recettes à partager, des traditions à transmettre et des saveurs qui nous rapprochent.</p>
+        <a class="button button-light" href="#recettes">Explorer les recettes <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>Maison</span><strong>Souad</strong><span>Depuis toujours</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="histoire">
+      <p class="eyebrow">Bienvenue dans ma cuisine</p>
+      <h2>Des tables du Maroc<br>aux cuisines d'Europe.</h2>
+      <p>Les carnets de Souad rassemblent les recettes que je souhaite partager. Le catalogue évoluera au fil de mes publications.</p>
+    </section>
+
+    <section class="recipes-section section-wrap" id="recettes">
+      <div class="section-heading">
+        <div><p class="eyebrow">Le carnet gourmand</p><h2>À découvrir</h2></div>
+        <p>Choisissez un pays ou laissez-vous guider.</p>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="country-filter">Pays</label>
+          <select id="country-filter" name="country-filter">
+            <option value="">Tous les pays</option>
+            <option>Maroc</option><option>Italie</option><option>France</option>
+            <option>Espagne</option><option>Algérie</option><option>Tunisie</option>
+            <option>Turquie</option><option>Autre pays</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category-filter">Catégorie</label>
+          <select id="category-filter" name="category-filter">
+            <option value="">Sucrées et salées</option>
+            <option value="Sucrée">Sucrée</option><option value="Salée">Salée</option>
+          </select>
+        </div>
+        <div class="field search-field">
+          <label for="search-input">Rechercher</label>
+          <input id="search-input" name="search-input" type="search" placeholder="Nom d'une recette">
+        </div>
+      </div>
+      <p class="notice" id="catalogue-message" role="status">Chargement des recettes…</p>
+      <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="account-section" id="compte">
+      <div class="account-copy">
+        <p class="eyebrow">Le carnet continue avec vous</p>
+        <h2>Gardez vos recettes préférées à portée de main.</h2>
+        <p>La consultation est ouverte à tous. Créez un compte et confirmez votre adresse e-mail pour télécharger les fiches recettes en PDF.</p>
+        <div class="member-status" id="member-status" role="status">Vous consultez le site en visiteur.</div>
+      </div>
+      <div class="account-forms">
+        <form class="form-card" id="signup-form">
+          <h3>Créer un compte</h3>
+          <div class="field"><label for="signup-name">Nom affiché</label><input id="signup-name" name="signup-name" type="text" autocomplete="name" required maxlength="80"></div>
+          <div class="field"><label for="signup-email">Adresse e-mail</label><input id="signup-email" name="signup-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="signup-password">Mot de passe</label><input id="signup-password" name="signup-password" type="password" autocomplete="new-password" minlength="10" required></div>
+          <button class="button button-primary" type="submit">M'inscrire</button>
+        </form>
+        <form class="form-card" id="login-form">
+          <h3>Déjà membre ?</h3>
+          <div class="field"><label for="login-email">Adresse e-mail</label><input id="login-email" name="login-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="login-password" type="password" autocomplete="current-password" required></div>
+          <button class="button button-dark" type="submit">Me connecter</button>
+          <button class="text-button" id="reset-password" type="button">Mot de passe oublié ?</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-section section-wrap" id="administration" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Espace privé</p><h2>Publier une recette</h2></div><p>Réservé au compte administrateur.</p></div>
+      <form class="admin-form" id="recipe-form">
+        <div class="field"><label for="recipe-title">Titre de la recette</label><input id="recipe-title" name="recipe-title" type="text" required maxlength="140"></div>
+        <div class="field"><label for="recipe-country">Pays</label><select id="recipe-country" name="recipe-country" required><option value="">Choisir un pays</option><option>Maroc</option><option>Italie</option><option>France</option><option>Espagne</option><option>Algérie</option><option>Tunisie</option><option>Turquie</option><option>Autre pays</option></select></div>
+        <div class="field"><label for="recipe-category">Catégorie</label><select id="recipe-category" name="recipe-category" required><option value="">Choisir</option><option value="Sucrée">Sucrée</option><option value="Salée">Salée</option></select></div>
+        <div class="field"><label for="recipe-duration">Temps de préparation</label><input id="recipe-duration" name="recipe-duration" type="text" placeholder="Ex. 45 minutes" maxlength="60"></div>
+        <div class="field"><label for="recipe-image">Adresse de la photo (URL)</label><input id="recipe-image" name="recipe-image" type="url" placeholder="https://..."></div>
+        <div class="field full"><label for="recipe-description">Présentation</label><textarea id="recipe-description" name="recipe-description" rows="3" required maxlength="1000"></textarea></div>
+        <div class="field full"><label for="recipe-ingredients">Ingrédients (un par ligne)</label><textarea id="recipe-ingredients" name="recipe-ingredients" rows="5" required></textarea></div>
+        <div class="field full"><label for="recipe-steps">Étapes de préparation (une par ligne)</label><textarea id="recipe-steps" name="recipe-steps" rows="6" required></textarea></div>
+        <button class="button button-primary" type="submit">Publier la recette</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="recipe-dialog" id="recipe-dialog">
+    <button class="dialog-close" id="close-dialog" type="button" aria-label="Fermer">×</button>
+    <div id="recipe-detail-content"></div>
+  </dialog>
+
+  <footer><a class="brand footer-brand" href="#accueil"><span class="brand-mark">✳</span><span>Les carnets <em>de Souad</em></span></a><p>Des recettes, des souvenirs et des voyages.</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
